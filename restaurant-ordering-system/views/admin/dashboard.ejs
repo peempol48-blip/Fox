@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/admin-header') %>
+
+  <main class="container-fluid py-4">
+    <h2 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card bg-primary text-white h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title opacity-75">ออเดอร์วันนี้</h6>
+                <h2 class="mb-0"><%= todayStats.total_orders %></h2>
+              </div>
+              <i class="bi bi-receipt display-4 opacity-50"></i>
+            </div>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="/admin/orders" class="text-white text-decoration-none small">
+              ดูทั้งหมด <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card bg-success text-white h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title opacity-75">รายได้วันนี้</h6>
+                <h2 class="mb-0">฿<%= todayStats.total_revenue.toLocaleString() %></h2>
+              </div>
+              <i class="bi bi-cash-stack display-4 opacity-50"></i>
+            </div>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="/admin/report" class="text-white text-decoration-none small">
+              ดูรายงาน <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card bg-warning text-dark h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title opacity-75">ออเดอร์ที่รอ</h6>
+                <h2 class="mb-0"><%= pendingOrders %></h2>
+              </div>
+              <i class="bi bi-hourglass-split display-4 opacity-50"></i>
+            </div>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="/admin/orders?status=waiting" class="text-dark text-decoration-none small">
+              จัดการ <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card bg-info text-white h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title opacity-75">เมนู</h6>
+                <h2 class="mb-0">จัดการ</h2>
+              </div>
+              <i class="bi bi-menu-button-wide display-4 opacity-50"></i>
+            </div>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="/admin/menus" class="text-white text-decoration-none small">
+              จัดการเมนู <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="card shadow">
+      <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> ออเดอร์ล่าสุด</h5>
+        <a href="/admin/orders" class="btn btn-sm btn-outline-light">ดูทั้งหมด</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>โต๊ะ</th>
+                <th>ประเภท</th>
+                <th>ยอดรวม</th>
+                <th>สถานะ</th>
+                <th>เวลา</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (recentOrders.length === 0) { %>
+                <tr>
+                  <td colspan="6" class="text-center text-muted py-4">
+                    ยังไม่มีออเดอร์วันนี้
+                  </td>
+                </tr>
+              <% } %>
+
+              <% recentOrders.forEach(order => { %>
+                <tr>
+                  <td><strong>#<%= order.id %></strong></td>
+                  <td><%= order.table_no || '-' %></td>
+                  <td>
+                    <% if (order.order_type === 'eat_here') { %>
+                      <span class="badge bg-primary">ทานที่ร้าน</span>
+                    <% } else { %>
+                      <span class="badge bg-success">กลับบ้าน</span>
+                    <% } %>
+                  </td>
+                  <td>฿<%= order.total_price %></td>
+                  <td>
+                    <%
+                      let badgeClass;
+                      switch(order.status) {
+                        case 'waiting': badgeClass = 'warning'; break;
+                        case 'cooking': badgeClass = 'info'; break;
+                        case 'done': badgeClass = 'success'; break;
+                        case 'served': badgeClass = 'secondary'; break;
+                      }
+                    %>
+                    <span class="badge bg-<%= badgeClass %>">
+                      <%= order.status === 'waiting' ? 'รอ' : order.status === 'cooking' ? 'กำลังทำ' : order.status === 'done' ? 'เสร็จ' : 'เสิร์ฟแล้ว' %>
+                    </span>
+                  </td>
+                  <td>
+                    <small><%= new Date(order.created_at).toLocaleTimeString('th-TH') %></small>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4 mt-4">
+      <div class="col-md-6 col-lg-3">
+        <a href="/admin/menus/add" class="btn btn-outline-primary btn-lg w-100 py-4">
+          <i class="bi bi-plus-circle d-block fs-1 mb-2"></i>
+          เพิ่มเมนูใหม่
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="/admin/toppings" class="btn btn-outline-success btn-lg w-100 py-4">
+          <i class="bi bi-egg-fried d-block fs-1 mb-2"></i>
+          จัดการท็อปปิ้ง
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="/admin/report" class="btn btn-outline-info btn-lg w-100 py-4">
+          <i class="bi bi-graph-up d-block fs-1 mb-2"></i>
+          รายงานยอดขาย
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="/qr/1" class="btn btn-outline-secondary btn-lg w-100 py-4" target="_blank">
+          <i class="bi bi-qr-code-scan d-block fs-1 mb-2"></i>
+          สร้าง QR Code
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+/**
+ * Restaurant Ordering System - Custom Styles
+ * ระบบสั่งอาหาร A la Carte
+ */
+
+/* ==================== Base Styles ==================== */
+:root {
+  --primary-color: #0d6efd;
+  --success-color: #198754;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --info-color: #0dcaf0;
+}
+
+* {
+  font-family: 'Kanit', sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ==================== Navbar ==================== */
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.navbar-brand i {
+  margin-right: 5px;
+}
+
+/* ==================== Menu Card ==================== */
+.menu-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.menu-image-container {
+  position: relative;
+  overflow: hidden;
+  height: 150px;
+}
+
+.menu-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-image {
+  transform: scale(1.1);
+}
+
+.category-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.7rem;
+}
+
+.price-tag {
+  font-size: 1.2rem;
+}
+
+/* ==================== Order Page ==================== */
+.spicy-levels .form-check {
+  margin-bottom: 10px;
+}
+
+.spicy-levels .form-check-label {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid #dee2e6;
+  transition: all 0.2s;
+}
+
+.spicy-levels .form-check-input:checked + .form-check-label {
+  background-color: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.topping-item {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.topping-item:hover {
+  background-color: #f0f0f0;
+}
+
+.topping-item:has(input:checked) {
+  border-color: var(--primary-color);
+  background-color: #e7f1ff;
+}
+
+.qty-group {
+  max-width: 180px;
+}
+
+.qty-group .btn {
+  width: 45px;
+}
+
+.qty-group input {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.price-summary {
+  border: 2px dashed #dee2e6;
+}
+
+/* ==================== Cart Page ==================== */
+.cart-item {
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.cart-item:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== Tracking Page ==================== */
+.status-display .badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ==================== Admin Pages ==================== */
+.order-card {
+  transition: all 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.order-item-detail {
+  border-left: 3px solid var(--primary-color);
+}
+
+/* ==================== Forms ==================== */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+}
+
+/* ==================== Cards ==================== */
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* ==================== Tables ==================== */
+.table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==================== Badges ==================== */
+.badge {
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+/* ==================== Alerts ==================== */
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+/* ==================== Footer ==================== */
+.footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+/* ==================== Toast Notification ==================== */
+.toast-notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 250px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==================== Loading Spinner ==================== */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .menu-image-container {
+    height: 120px;
+  }
+
+  .card-title {
+    font-size: 0.9rem;
+  }
+
+  .price-tag {
+    font-size: 1rem;
+  }
+
+  .btn-lg {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .display-4 {
+    font-size: 2rem;
+  }
+
+  .qty-group {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-image-container {
+    height: 100px;
+  }
+
+  .category-badge {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+
+  .spicy-levels .form-check {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+/* ==================== Print Styles ==================== */
+@media print {
+  .navbar,
+  .btn,
+  .footer {
+    display: none !important;
+  }
+
+  .card {
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* ==================== Selection ==================== */
+::selection {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* ==================== Animations ==================== */
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

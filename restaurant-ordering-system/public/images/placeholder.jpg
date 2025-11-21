@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e9ecef"/>
+  <text x="50%" y="45%" font-family="Kanit, sans-serif" font-size="40" fill="#6c757d" text-anchor="middle">🍜</text>
+  <text x="50%" y="60%" font-family="Kanit, sans-serif" font-size="18" fill="#6c757d" text-anchor="middle">No Image</text>
+</svg>

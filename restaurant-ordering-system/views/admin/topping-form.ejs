@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/admin-header') %>
+
+  <main class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2>
+            <i class="bi bi-<%= topping ? 'pencil' : 'plus-circle' %>"></i>
+            <%= topping ? 'แก้ไขท็อปปิ้ง' : 'เพิ่มท็อปปิ้งใหม่' %>
+          </h2>
+          <a href="/admin/toppings" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> กลับ
+          </a>
+        </div>
+
+        <div class="card shadow">
+          <div class="card-body">
+            <form method="POST" action="/admin/toppings/<%= topping ? 'edit/' + topping.id : 'add' %>">
+              <!-- Name -->
+              <div class="mb-3">
+                <label class="form-label">ชื่อท็อปปิ้ง <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="name"
+                       value="<%= topping ? topping.name : '' %>"
+                       placeholder="เช่น ไข่ดาว, ข้าวเพิ่ม" required>
+              </div>
+
+              <!-- Price -->
+              <div class="mb-3">
+                <label class="form-label">ราคาเพิ่ม (บาท) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">+฿</span>
+                  <input type="number" class="form-control" name="price"
+                         value="<%= topping ? topping.price : '0' %>"
+                         min="0" step="1" required>
+                </div>
+                <small class="text-muted">ใส่ 0 ถ้าไม่คิดค่าใช้จ่ายเพิ่ม</small>
+              </div>
+
+              <!-- Is Available -->
+              <div class="mb-4">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" name="is_available" id="isAvailable"
+                         <%= !topping || topping.is_available ? 'checked' : '' %>>
+                  <label class="form-check-label" for="isAvailable">
+                    เปิดใช้งาน
+                  </label>
+                </div>
+              </div>
+
+              <hr>
+
+              <div class="d-flex justify-content-end gap-2">
+                <a href="/admin/toppings" class="btn btn-outline-secondary">ยกเลิก</a>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-check-circle"></i>
+                  <%= topping ? 'บันทึกการแก้ไข' : 'เพิ่มท็อปปิ้ง' %>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

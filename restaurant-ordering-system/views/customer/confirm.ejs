@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | ร้านอาหารอร่อย</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <main class="container py-4">
+    <h2 class="mb-4"><i class="bi bi-check2-square"></i> ยืนยันการสั่งซื้อ</h2>
+
+    <div class="row">
+      <!-- Order Details -->
+      <div class="col-lg-7 mb-4">
+        <div class="card shadow">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0"><i class="bi bi-list-check"></i> รายการสั่งซื้อ</h5>
+          </div>
+          <div class="card-body">
+            <% cart.forEach((item, index) => { %>
+              <div class="order-item <%= index !== cart.length - 1 ? 'border-bottom pb-3 mb-3' : '' %>">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <h6 class="mb-1">
+                      <span class="badge bg-primary"><%= item.qty %></span>
+                      <%= item.menuName %>
+                    </h6>
+                    <small class="text-muted d-block">
+                      ราคา: ฿<%= item.menuPrice %> x <%= item.qty %> = ฿<%= item.menuPrice * item.qty %>
+                    </small>
+                    <% if (item.spicyLevel > 0) { %>
+                      <small class="text-danger d-block">
+                        ความเผ็ด: <% for (let i = 0; i < item.spicyLevel; i++) { %>🌶<% } %>
+                      </small>
+                    <% } %>
+                    <% if (item.toppings.length > 0) { %>
+                      <small class="text-info d-block">
+                        ท็อปปิ้ง: <%= item.toppings.map(t => `${t.name} (+฿${t.price})`).join(', ') %>
+                      </small>
+                    <% } %>
+                    <% if (item.note) { %>
+                      <small class="text-warning d-block">
+                        <i class="bi bi-chat-left-text"></i> <%= item.note %>
+                      </small>
+                    <% } %>
+                  </div>
+                  <div class="text-end">
+                    <strong class="text-primary">฿<%= item.itemTotal %></strong>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+          <div class="card-footer">
+            <div class="d-flex justify-content-between">
+              <strong>รวมทั้งหมด (<%= cart.length %> รายการ)</strong>
+              <strong class="text-primary fs-4">฿<%= total %></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Info -->
+      <div class="col-lg-5">
+        <div class="card shadow sticky-top" style="top: 80px;">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-person"></i> ข้อมูลการสั่ง</h5>
+          </div>
+          <div class="card-body">
+            <form id="confirmForm">
+              <!-- Customer Name (Optional) -->
+              <div class="mb-3">
+                <label class="form-label">ชื่อลูกค้า (ไม่บังคับ)</label>
+                <input type="text" class="form-control" name="customerName" placeholder="ใส่ชื่อเพื่อสะดวกในการเรียก">
+              </div>
+
+              <!-- Table No -->
+              <div class="mb-3">
+                <label class="form-label">หมายเลขโต๊ะ</label>
+                <input type="text" class="form-control" name="tableNo" value="<%= tableNo %>" placeholder="เช่น A1, B2">
+              </div>
+
+              <!-- Order Type -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">ประเภทการรับอาหาร <span class="text-danger">*</span></label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input type="radio" class="btn-check" name="orderType" id="eatHere" value="eat_here" checked>
+                    <label class="btn btn-outline-primary w-100 py-3" for="eatHere">
+                      <i class="bi bi-shop d-block fs-3"></i>
+                      ทานที่ร้าน
+                    </label>
+                  </div>
+                  <div class="col-6">
+                    <input type="radio" class="btn-check" name="orderType" id="takeaway" value="takeaway">
+                    <label class="btn btn-outline-success w-100 py-3" for="takeaway">
+                      <i class="bi bi-bag d-block fs-3"></i>
+                      กลับบ้าน
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Summary -->
+              <div class="alert alert-info">
+                <div class="d-flex justify-content-between mb-2">
+                  <span>จำนวนรายการ:</span>
+                  <strong><%= cart.length %> รายการ</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>ยอดรวมทั้งหมด:</span>
+                  <strong class="fs-4">฿<%= total %></strong>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                  <i class="bi bi-check-circle"></i> ยืนยันสั่งอาหาร
+                </button>
+                <a href="/cart" class="btn btn-outline-secondary">
+                  <i class="bi bi-arrow-left"></i> กลับไปแก้ไข
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('confirmForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> กำลังสั่ง...';
+
+      const formData = new FormData(this);
+      const data = {
+        customerName: formData.get('customerName'),
+        tableNo: formData.get('tableNo'),
+        orderType: formData.get('orderType')
+      };
+
+      try {
+        const response = await fetch('/confirm/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Redirect to tracking page
+          window.location.href = '/track/' + result.orderId;
+        } else {
+          alert(result.message || 'เกิดข้อผิดพลาด');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> ยืนยันสั่งอาหาร';
+        }
+      } catch (error) {
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> ยืนยันสั่งอาหาร';
+      }
+    });
+  </script>
+</body>
+</html>

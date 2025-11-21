@@ -1,0 +1,51 @@
+<!-- Admin Header -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/admin">
+      <i class="bi bi-gear-fill"></i> Admin Panel
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="adminNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/admin">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/orders">
+            <i class="bi bi-receipt"></i> ออเดอร์
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/menus">
+            <i class="bi bi-menu-button-wide"></i> เมนู
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/toppings">
+            <i class="bi bi-egg-fried"></i> ท็อปปิ้ง
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/report">
+            <i class="bi bi-graph-up"></i> รายงาน
+          </a>
+        </li>
+      </ul>
+
+      <div class="navbar-nav">
+        <span class="navbar-text me-3">
+          <i class="bi bi-person-circle"></i> <%= typeof adminUsername !== 'undefined' ? adminUsername : 'Admin' %>
+        </span>
+        <a class="nav-link text-danger" href="/admin/logout">
+          <i class="bi bi-box-arrow-right"></i> ออกจากระบบ
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

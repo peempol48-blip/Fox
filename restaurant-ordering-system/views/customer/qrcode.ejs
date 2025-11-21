@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | ร้านอาหารอร่อย</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow text-center">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+              <i class="bi bi-qr-code-scan"></i> โต๊ะ <%= tableNo %>
+            </h4>
+          </div>
+          <div class="card-body py-5">
+            <img src="<%= qrCode %>" alt="QR Code" class="img-fluid mb-4" style="max-width: 250px;">
+            <p class="text-muted mb-3">สแกนเพื่อดูเมนูและสั่งอาหาร</p>
+            <a href="<%= url %>" class="btn btn-outline-primary" target="_blank">
+              <i class="bi bi-link-45deg"></i> <%= url %>
+            </a>
+          </div>
+          <div class="card-footer">
+            <small class="text-muted">ร้านอาหารอร่อย</small>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button class="btn btn-secondary" onclick="window.print()">
+            <i class="bi bi-printer"></i> พิมพ์ QR Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    @media print {
+      .btn { display: none; }
+      .card { border: 2px solid #000; }
+    }
+  </style>
+</body>
+</html>
